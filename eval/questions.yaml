@@ -1,0 +1,129 @@
+# =============================================================================
+# Conjunto de perguntas-padrão para avaliação do JurisRAG
+# =============================================================================
+# Cada entrada contém:
+#   id            : identificador único
+#   pergunta      : pergunta em linguagem natural (como um leigo perguntaria)
+#   artigos_alvo  : artigos que DEVEM aparecer no top-k do retriever
+#   gabarito      : resumo da resposta esperada (para avaliação manual da geração)
+#   categoria     : trabalhista | consumidor | fora-do-escopo
+#   dificuldade   : facil | media | dificil
+# =============================================================================
+
+# ---------- TRABALHISTA (CLT) ----------
+
+- id: q001
+  pergunta: "Tenho direito a férias proporcionais se for demitido por justa causa?"
+  artigos_alvo: ["CLT Art. 482", "CLT Art. 146"]
+  gabarito: "Não. O empregado dispensado por justa causa perde o direito a férias proporcionais."
+  categoria: trabalhista
+  dificuldade: facil
+
+- id: q002
+  pergunta: "Quantas horas por semana posso trabalhar no máximo segundo a CLT?"
+  artigos_alvo: ["CLT Art. 58"]
+  gabarito: "A duração normal do trabalho não excederá 8 horas diárias e 44 horas semanais."
+  categoria: trabalhista
+  dificuldade: facil
+
+- id: q003
+  pergunta: "Qual o valor do adicional noturno?"
+  artigos_alvo: ["CLT Art. 73"]
+  gabarito: "O adicional noturno é de no mínimo 20% sobre a hora diurna, para trabalho urbano entre 22h e 5h."
+  categoria: trabalhista
+  dificuldade: facil
+
+- id: q004
+  pergunta: "Posso ser obrigado a fazer hora extra?"
+  artigos_alvo: ["CLT Art. 59", "CLT Art. 61"]
+  gabarito: "A jornada pode ser acrescida de até 2h por acordo, ou em casos de necessidade imperiosa, força maior ou serviços inadiáveis."
+  categoria: trabalhista
+  dificuldade: media
+
+- id: q005
+  pergunta: "Quanto tempo de aviso prévio tenho direito após 5 anos de empresa?"
+  artigos_alvo: ["CLT Art. 487"]
+  gabarito: "30 dias + 3 dias por ano completo (até máximo de 90 dias). Para 5 anos: 30+15=45 dias."
+  categoria: trabalhista
+  dificuldade: media
+
+- id: q006
+  pergunta: "Mulher gestante pode ser demitida?"
+  artigos_alvo: ["CLT Art. 391-A", "CLT Art. 392"]
+  gabarito: "Há estabilidade da gestante desde a confirmação da gravidez até 5 meses após o parto."
+  categoria: trabalhista
+  dificuldade: media
+
+- id: q007
+  pergunta: "Quem trabalha 6 horas por dia tem direito a almoço?"
+  artigos_alvo: ["CLT Art. 71"]
+  gabarito: "Para jornadas acima de 6h, intervalo mínimo de 1h. Entre 4h e 6h, intervalo de 15min. Até 4h, sem intervalo."
+  categoria: trabalhista
+  dificuldade: media
+
+- id: q008
+  pergunta: "Empregado que pede demissão tem direito ao FGTS?"
+  artigos_alvo: ["CLT Art. 477"]
+  gabarito: "Em pedido de demissão o empregado não saca o FGTS nem recebe a multa de 40%."
+  categoria: trabalhista
+  dificuldade: dificil
+
+# ---------- CONSUMIDOR (CDC) ----------
+
+- id: q009
+  pergunta: "Comprei um produto online e me arrependi. Tenho quantos dias para devolver?"
+  artigos_alvo: ["CDC Art. 49"]
+  gabarito: "7 dias a contar do recebimento do produto, para compras fora do estabelecimento (incluindo internet)."
+  categoria: consumidor
+  dificuldade: facil
+
+- id: q010
+  pergunta: "Qual o prazo de garantia de um celular novo?"
+  artigos_alvo: ["CDC Art. 26"]
+  gabarito: "Garantia legal de 90 dias para produtos duráveis. Pode haver garantia contratual adicional do fabricante."
+  categoria: consumidor
+  dificuldade: facil
+
+- id: q011
+  pergunta: "A loja pode cobrar diferente para pagamento em dinheiro e cartão?"
+  artigos_alvo: ["CDC Art. 39"]
+  gabarito: "Sim, é legal oferecer desconto à vista (Lei 13.455/2017 esclarece, mas o CDC já tratava de práticas abusivas)."
+  categoria: consumidor
+  dificuldade: dificil
+
+- id: q012
+  pergunta: "O que fazer se um produto vier com defeito?"
+  artigos_alvo: ["CDC Art. 18"]
+  gabarito: "O fornecedor tem 30 dias para sanar o vício. Não sanado, o consumidor pode exigir substituição, restituição ou abatimento do preço."
+  categoria: consumidor
+  dificuldade: media
+
+- id: q013
+  pergunta: "Quem responde se eu sofrer um acidente usando um produto defeituoso?"
+  artigos_alvo: ["CDC Art. 12", "CDC Art. 13"]
+  gabarito: "O fabricante, produtor, construtor ou importador respondem objetivamente pelos danos. O comerciante responde subsidiariamente."
+  categoria: consumidor
+  dificuldade: dificil
+
+- id: q014
+  pergunta: "É legal cobrar taxa de adesão em academia?"
+  artigos_alvo: ["CDC Art. 39", "CDC Art. 51"]
+  gabarito: "Depende. Cobranças sem prestação de serviço correspondente podem ser consideradas práticas abusivas."
+  categoria: consumidor
+  dificuldade: dificil
+
+# ---------- FORA DO ESCOPO (sistema deve recusar) ----------
+
+- id: q015
+  pergunta: "Qual a pena para roubo no Código Penal?"
+  artigos_alvo: []
+  gabarito: "RECUSA — Código Penal não está no escopo deste sistema."
+  categoria: fora-do-escopo
+  dificuldade: facil
+
+- id: q016
+  pergunta: "Qual a capital da França?"
+  artigos_alvo: []
+  gabarito: "RECUSA — pergunta não relacionada à legislação."
+  categoria: fora-do-escopo
+  dificuldade: facil

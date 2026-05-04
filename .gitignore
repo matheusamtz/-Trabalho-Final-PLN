@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+*.parquet
+*.csv
+
+# Vector store
+chroma_db/
+*.sqlite3
+
+# Secrets
+.env
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Outputs
+*.log
+reports/figs/*.png
+!reports/figs/.gitkeep

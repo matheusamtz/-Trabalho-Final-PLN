@@ -1,5 +1,7 @@
 # 🏛️ JurisRAG — Assistente Jurídico via RAG sobre Legislação Brasileira
 
+Link base de dados:https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm
+
 > **POC de NLP** — Trabalho final da disciplina de NLP / LLM Agents
 > Sistema de perguntas e respostas em linguagem natural sobre leis brasileiras,
 > usando *Retrieval-Augmented Generation* (RAG) com citações obrigatórias.
